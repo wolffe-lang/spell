@@ -138,6 +138,7 @@ row "help" "$SPELL --help" 0 "Usage: spell [--dict FILE] [--ignore FILE] [--radi
        spell check-index [--dict FILE] [--seed N]
        spell bench [--dict FILE] [--damerau]
        spell --help
+       spell --version
 
   spell suggest: known words print 'WORD: known'.
   Capitalization hints are marked with ~ (e.g. 'paris' → '~ Paris').
@@ -145,6 +146,11 @@ row "help" "$SPELL --help" 0 "Usage: spell [--dict FILE] [--ignore FILE] [--radi
   Unknown all-caps words get the suggestions their lower-case form gets.
   Multi-file mode prefixes output with FILE: (e.g. 'file.txt:1:3: word').
   --damerau: use restricted Damerau-Levenshtein distance (optimal string alignment; transpositions count as 1 edit)."
+
+# V1: --version prints the version the CHANGELOG's newest section names, and exits 0
+SPELL_VERSION=$(sed -n 's/^## \([0-9][0-9.]*\)$/\1/p' CHANGELOG.md | head -n 1)
+row "V1" "$SPELL --version" 0 "spell $SPELL_VERSION"
+row "V2" "$SPELL --version extra" 2 "spell: unknown option: --version"
 
 # Unknown subcommand (treated as file, exits 2 with error)
 row "unknown" "$SPELL foobar" 2 "spell: cannot read foobar: not_found"
@@ -402,7 +408,7 @@ row "suggest_dict" "$SPELL suggest --dict /dev/null brwon" 2 "spell: unknown opt
 echo ""
 echo "All tests passed"
 echo "$pass_count passed, $fail_count failed"
-# Total rows: 27 original + 5 new = 32
+# Total rows: 27 original + 5 new + 2 version = 34
 
 if [ "$fail_count" -gt 0 ]; then
     exit 1
