@@ -11,6 +11,7 @@
 - `spell suggest` rejects unknown options with exit 2.
 - Test rows compare exact output, not just grep patterns.
 - LICENSE is the official Apache License 2.0 text (SHA-256: cfc7749b...).
+- `spell --version` prints `spell 0.2.1` and exits 0; test.sh's V1 row holds it to this file's newest version.
 
 ## 0.2.0
 
