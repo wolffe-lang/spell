@@ -66,6 +66,7 @@ Usage: spell [--dict FILE] [--ignore FILE] [--radius N] [--max N] [--damerau] [F
        spell check-index [--dict FILE] [--seed N]
        spell bench [--dict FILE] [--damerau]
        spell --help
+       spell --version
 
   spell suggest: known words print 'WORD: known'.
   Capitalization hints are marked with ~ (e.g. 'paris' → '~ Paris').

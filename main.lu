@@ -18,8 +18,9 @@
 //   spell check-index [--dict FILE] [--seed N]
 //   spell bench [--dict FILE]
 //   spell --help
+//   spell --version
 //
-// Exit codes: --help → 0, unknown subcommand/usage error → 2
+// Exit codes: --help, --version → 0, unknown subcommand/usage error → 2
 
 use std.env
 use std.fs
@@ -27,8 +28,16 @@ use std.str
 use std.rand
 use std.time
 
+/// spell's version, printed by `spell --version`: the newest version CHANGELOG.md
+/// names, which test.sh's V1 row holds it to.
+const VERSION: str = "0.2.1"
+
 fn main() -> !int {
     let args = env.args()
+    if args.len == 1 && args[0] == "--version" {
+        print("spell {VERSION}")
+        return 0
+    }
     if args.len == 0 {
         print("Usage: spell [--dict FILE] [--ignore FILE] [--radius N] [--max N] [FILE|-]...")
         print("       spell suggest [--radius N] [--max N] WORD...")
@@ -47,6 +56,7 @@ fn main() -> !int {
             print("       spell check-index [--dict FILE] [--seed N]")
             print("       spell bench [--dict FILE] [--damerau]")
             print("       spell --help")
+            print("       spell --version")
             print("")
             print("  spell suggest: known words print 'WORD: known'.")
             print("  Capitalization hints are marked with ~ (e.g. 'paris' → '~ Paris').")

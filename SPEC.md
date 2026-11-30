@@ -47,6 +47,7 @@ spell suggest [--radius N] [--max N] WORD...
 spell check-index [--dict FILE] [--seed N]
 spell bench [--dict FILE]
 spell --help
+spell --version        # prints `spell VERSION`, the newest version CHANGELOG.md names; exit 0
 ```
 
 ---
