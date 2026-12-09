@@ -2,6 +2,7 @@
 
 ## 0.2.1
 
+- The two word lists `check-index` sorts in place are declared `var`, so a compiler that refuses lending a `let` binding `mut` (wolf-lang#1173) builds spell. Behavior is unchanged.
 - `check-index --damerau` removed: it compared brute force with brute force and checked nothing.
 - `spell suggest` does not take `--dict` or `--ignore` (documented).
 - Ordered comparison rows X3/X3d: the first 8 suggestions must match the oracle's first 8.
