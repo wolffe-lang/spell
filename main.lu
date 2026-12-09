@@ -400,9 +400,9 @@ fn cmd_check_index(args: List[str]) -> !int {
         }
         let trie_words = extract_words(trie_results_list)
 
-        let bf_words_sorted = copy bf_words
+        var bf_words_sorted = copy bf_words
         sort_strs_list(mut bf_words_sorted)
-        let trie_words_sorted = copy trie_words
+        var trie_words_sorted = copy trie_words
         sort_strs_list(mut trie_words_sorted)
 
         if lists_equal(trie_words_sorted, bf_words_sorted) {
