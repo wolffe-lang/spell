@@ -162,7 +162,7 @@ fn main() -> !int {
 
     if files.len == 0 {
         // Read from stdin
-        let lines = read_stdin()
+        let lines = read_stdin() else { return 2 }
         var line_num = 1
         for line in lines {
             let unknowns = find_unknowns(line, dict, ignore)
@@ -181,7 +181,7 @@ fn main() -> !int {
     } else {
         for file in files {
             if file == "-" {
-                let lines = read_stdin()
+                let lines = read_stdin() else { return 2 }
                 var line_num = 1
                 for line in lines {
                     let unknowns = find_unknowns(line, dict, ignore)
@@ -630,12 +630,20 @@ fn random_letter(mut r: rand.Rng) -> str {
     return alphabet[idx..idx + 1]
 }
 
-/// Read all lines from stdin.
-fn read_stdin() -> List[str] {
+/// Read all lines from stdin. Only EOF is a successful end of input.
+fn read_stdin() -> List[str] ! {io, utf8} {
     var lines = List[str]()
     while true {
-        let line = read_line() else |_| {
-            break
+        let line = read_line() else |err| match err {
+            eof => { break },
+            utf8 => {
+                eprint("spell: stdin:{lines.len + 1}: not UTF-8")
+                return utf8
+            },
+            io => {
+                eprint("spell: stdin:{lines.len + 1}: cannot read input")
+                return io
+            },
         }
         (mut lines).push(line)
     }
